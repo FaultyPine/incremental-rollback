@@ -1,14 +1,15 @@
 
-------------------------
-NOTE FROM THE FUTURE:  
+
+# NOTE FROM THE FUTURE:  
 An iteration of this technique was used in a prototype I wrote in early 2026. That technique went on to be the core algorithm behind the netcode implementations in both   
 Brawl online (https://brawlonline.net/)  
 Brawlback (https://brawlback.gg/)  
 Both projects successfully utilize this technique to provide seamless netplay to players across the world, even in very high ping or volatile network conditions on cheap consumer hardware.  
-  
+
 The insight behind that prototype: fetching the dirty memory pages from the OS was pretty slow. So instead of relying on the MMU/hardware/OS to give us that info, we instrument the JIT that the Wii emulator already runs so every memory write also sets a "dirty bit" in a buffer owned by the process. This turned out to have very little performance impact on the game simulation, and meant we always had immediate access to which pages were dirty, rather than relying on a slow (>1ms) OS call to tell us. It is also cross-platform, and means we can change the granularity we record dirty memory from being locked at 4k pages by the hardware, to whatever granularity we want.
----------------------
-  
+
+
+# Overview
 This repo houses an experimental solution to the Brawlback problem.
 The problem is that to do rollback netcode, we need to save and restore the game state frequently.
 We can do this for games like Smash Melee easily because the gamecube/game only really has 8mb of memory.
