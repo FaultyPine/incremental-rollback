@@ -1,11 +1,11 @@
 
-=================  
+------------------------
 NOTE FROM THE FUTURE:  
 An iteration of this technique was used in a prototype I wrote in early 2026. That technique went on to be the core algorithm behind the netcode implementations in both   
 Brawl online (https://brawlonline.net/)  
 Brawlback (https://brawlback.gg/)  
 Both projects successfully utilize this technique to provide seamless netplay to players across the world, even in very high ping or volatile network conditions on cheap consumer hardware.  
-=================  
+---------------------
   
 This repo houses an experimental solution to the Brawlback problem.
 The problem is that to do rollback netcode, we need to save and restore the game state frequently.
